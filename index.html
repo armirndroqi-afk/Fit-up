@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Up</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #a4ff45; font-size: 42px; }
+.card {
+  background: #202c36;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 15px 0;
+}
+button, select, input {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  margin: 8px 0;
+  font-size: 16px;
+}
+button {
+  background: #a4ff45;
+  color: black;
+  width: 100%;
+  font-weight: bold;
+}
+img { max-width: 100%; border-radius: 15px; }
+</style>
+</head>
+<body>
+
+<h1>💪 FIT UP</h1>
+<p>AI Food Scanner</p>
+
+<select id="language" onchange="translate()">
+<option value="en">🇬🇧 English</option>
+<option value="sq">🇦🇱 Shqip</option>
+<option value="it">🇮🇹 Italiano</option>
+<option value="de">🇩🇪 Deutsch</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+
+<div class="card">
+<h2 id="scan">Scan food</h2>
+<input type="file" accept="image/*"
+capture="environment" id="photo">
+<img id="preview" hidden>
+</div>
+
+<div class="card">
+<h2 id="results">Nutrition</h2>
+<p>🔥 Calories: — kcal</p>
+<p>💪 Protein: — g</p>
+<p>🍞 Carbs: — g</p>
+<p>🥑 Fat: — g</p>
+<p>🌾 Fiber: — g</p>
+</div>
+
+<script>
+const words = {
+en: ["Scan food", "Nutrition"],
+sq: ["Skano ushqimin", "Vlerat ushqyese"],
+it: ["Scansiona cibo", "Nutrizione"],
+de: ["Essen scannen", "Nährwerte"],
+fr: ["Scanner le repas", "Nutrition"],
+es: ["Escanear comida", "Nutrición"]
+};
+
+function translate() {
+  let lang = document.getElementById("language").value;
+  document.getElementById("scan").textContent = words[lang][0];
+  document.getElementById("results").textContent = words[lang][1];
+}
+
+document.getElementById("photo").onchange = function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(file);
+  img.hidden = false;
+};
+</script>
+
+</body>
+</html>
